@@ -1,0 +1,10 @@
+{
+  "paper": "https://arxiv.org/abs/2405.21047v4",
+  "paper_sha256": "a5cb8a149be6e006c2e24307e419bbabd15be3b96e267fd7397c3cdf27bf32b4",
+  "upstream": "https://github.com/ebmoon/transformers-GAD",
+  "pin": "bc062c68e0d7b34e543898c9de300d62ee8d99a8",
+  "source_sha256": {
+    "oracle/oracle_trie.py": "fe39adea380e34fb378a93c92bf0c21a5d37adf96383366aeaae46937061e07f",
+    "generation/logits_process.py": "1fcfc305ec686905753fce33064ce0f0a7ce91d39f032fe24f3d6490fb559335"
+  }
+}
