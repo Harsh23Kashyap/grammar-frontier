@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/taylor-berg-kirkpatrick/study/check_release.py", line 19, in <module>
+    arm,b=point['arm'],point['budget'];expected=16 if arm in ['sampled_path','uniform_frontier'] else 1;cs=[r['gcd'] if b==0 else next((c for c in r['checkpoints'] if c['budget']==b),None) for r in raw if r['arm']==arm];cs=[c for c in cs if c is not None];assert point['available']==len(cs) and point['expected']==expected;assert point['tv']==(sum(c['tv'] for c in cs)/expected if len(cs)==expected else None)
+                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

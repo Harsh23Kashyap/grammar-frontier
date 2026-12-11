@@ -1,5 +1,5 @@
 """Verify original execution, every published primary snapshot and curve availability."""
-import hashlib,json
+import hashlib,json,math
 from collections import defaultdict
 from pathlib import Path
 from evidence_io import execution_bytes
@@ -16,6 +16,8 @@ for ref in index['tasks']:
   r=next(r for r in raw if r['arm']==item['arm'] and r['seed']==item['seed']);assert item['checkpoint']==next(c for c in r['checkpoints'] if c['budget']==32)
   for key in ['state','visited_nodes','failure']:assert item[key]==r[key]
  for point in t['curves']:
-  arm,b=point['arm'],point['budget'];expected=16 if arm in ['sampled_path','uniform_frontier'] else 1;cs=[r['gcd'] if b==0 else next((c for c in r['checkpoints'] if c['budget']==b),None) for r in raw if r['arm']==arm];cs=[c for c in cs if c is not None];assert point['available']==len(cs) and point['expected']==expected;assert point['tv']==(sum(c['tv'] for c in cs)/expected if len(cs)==expected else None)
+  arm,b=point['arm'],point['budget'];expected=16 if arm in ['sampled_path','uniform_frontier'] else 1;cs=[r['gcd'] if b==0 else next((c for c in r['checkpoints'] if c['budget']==b),None) for r in raw if r['arm']==arm];cs=[c for c in cs if c is not None];assert point['available']==len(cs) and point['expected']==expected;expected_tv=math.fsum(c['tv'] for c in cs)/expected if len(cs)==expected else None
+  if expected_tv is None:assert point['tv'] is None
+  else:assert math.isclose(point['tv'],expected_tv,rel_tol=1e-12,abs_tol=2e-15)
 assert json.loads((S/'checkpoint-probe.json').read_text())==json.loads((P/'checkpoint-probe.json').read_text())
 print('All96 task projections and primary states/curves match original lossless execution; source fixtures unchanged.')
