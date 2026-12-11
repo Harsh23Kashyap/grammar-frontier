@@ -1,0 +1,19 @@
+{
+  "state": "scoped_local_pass",
+  "fixture_views_checked": 15,
+  "malformed_json_error": true,
+  "edited_input_hides_stale_result": true,
+  "actual_export_matches_full_nine_node_fixture": true,
+  "phone_390_document_width": 390,
+  "preview_limit_explicit": 48,
+  "published": false,
+  "remaining": [
+    "keyboard skip/focus",
+    "real 404 recovery",
+    "main finite-model research results UI",
+    "full native component audit after integration",
+    "spoken screen reader",
+    "OS reduced-motion",
+    "performance"
+  ]
+}
