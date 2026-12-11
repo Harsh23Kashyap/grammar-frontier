@@ -1,0 +1,23 @@
+{
+  "state": "pass_scoped",
+  "task_selectors": 96,
+  "stochastic_seed_selections": 32,
+  "source_fixture_view_comparisons": 15,
+  "finite_replay_observed_start_and_terminal_32": true,
+  "custom_root_query_and_actual_export": true,
+  "recorded_budget32_actual_export": true,
+  "both_exports_independently_rational_verified": true,
+  "malformed_local_JSON_hides_stale_result": true,
+  "real_missing_task_hides_old_study_preserves_checkpoint_app": true,
+  "restored_retry_recovers": true,
+  "phone_page_width_equals_scroll_width": 390,
+  "phone_chart_minwidth_corrected_to": 740,
+  "manual_gaps": [
+    "VoiceOver speech",
+    "Exhaustive contrast",
+    "OS reduced-motion emulation",
+    "Lighthouse"
+  ],
+  "keyboard_skip_focus_research": true,
+  "corrected_phone_distribution_labels_visually_checked": true
+}

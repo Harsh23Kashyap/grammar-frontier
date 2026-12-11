@@ -1,0 +1,3 @@
+# Sources
+
+Park, Wang, Berg-Kirkpatrick, Polikarpova and D’Antoni, Grammar-Aligned Decoding: https://arxiv.org/abs/2405.21047v4. All21pages were read; plotted traces were not digitized. Official implementation: https://github.com/ebmoon/transformers-GAD, pinned bc062c68e0d7b34e543898c9de300d62ee8d99a8. Source MIT notice retained in third-party/transformers-GAD-LICENSE.txt. Selected unchanged Trie/TrieNode code was executed for the five persistence fixtures. The finite exploration engine, hash-defined models, six grammars, priority policy and local browser evaluator are separate authored diagnostics, not official source behavior or neural-model experiments. No affiliation or endorsement is implied.
