@@ -1,0 +1,377 @@
+{
+  "state": "targeted_source_probe_complete",
+  "source_pin": "bc062c68e0d7b34e543898c9de300d62ee8d99a8",
+  "source_sha256": "fe39adea380e34fb378a93c92bf0c21a5d37adf96383366aeaae46937061e07f",
+  "torch": "2.2.2",
+  "scope": "Five authored persistence fixtures; source-inspection motivated; no neural generation or task prevalence estimate",
+  "original_failures": 4,
+  "repaired_exact": 5,
+  "fixtures": [
+    {
+      "fixture": "empty",
+      "paths": [],
+      "original_nodes": 1,
+      "loaded_nodes": 1,
+      "original_roundtrip_equal": true,
+      "repaired_nodes": 1,
+      "repaired_exact_roundtrip": true,
+      "saved": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 1,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": []
+      },
+      "loaded": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 1,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": []
+      }
+    },
+    {
+      "fixture": "one_edge",
+      "paths": [
+        [
+          1
+        ]
+      ],
+      "original_nodes": 2,
+      "loaded_nodes": 1,
+      "original_roundtrip_equal": false,
+      "repaired_nodes": 2,
+      "repaired_exact_roundtrip": true,
+      "saved": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 0.3,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": [
+          {
+            "token_id": 1,
+            "raw_likelihood": 0.3,
+            "raw_score": -1,
+            "success_rate": 1,
+            "eos_token_id": 9,
+            "is_start_of_sequence": false,
+            "is_end_of_sequence": true,
+            "children": []
+          }
+        ]
+      },
+      "loaded": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 0.3,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": []
+      }
+    },
+    {
+      "fixture": "deep",
+      "paths": [
+        [
+          1,
+          3,
+          9
+        ]
+      ],
+      "original_nodes": 4,
+      "loaded_nodes": 1,
+      "original_roundtrip_equal": false,
+      "repaired_nodes": 4,
+      "repaired_exact_roundtrip": true,
+      "saved": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 0.08399999999999999,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": [
+          {
+            "token_id": 1,
+            "raw_likelihood": 0.3,
+            "raw_score": -1,
+            "success_rate": 0.27999999999999997,
+            "eos_token_id": 9,
+            "is_start_of_sequence": false,
+            "is_end_of_sequence": false,
+            "children": [
+              {
+                "token_id": 3,
+                "raw_likelihood": 0.4,
+                "raw_score": -3,
+                "success_rate": 0.7,
+                "eos_token_id": 9,
+                "is_start_of_sequence": false,
+                "is_end_of_sequence": false,
+                "children": [
+                  {
+                    "token_id": 9,
+                    "raw_likelihood": 0.7,
+                    "raw_score": -9,
+                    "success_rate": 1,
+                    "eos_token_id": 9,
+                    "is_start_of_sequence": false,
+                    "is_end_of_sequence": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "loaded": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 0.08399999999999999,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": []
+      }
+    },
+    {
+      "fixture": "branch",
+      "paths": [
+        [
+          1,
+          3,
+          9
+        ],
+        [
+          1,
+          4,
+          9
+        ],
+        [
+          2,
+          5,
+          9
+        ]
+      ],
+      "original_nodes": 9,
+      "loaded_nodes": 1,
+      "original_roundtrip_equal": false,
+      "repaired_nodes": 9,
+      "repaired_exact_roundtrip": true,
+      "saved": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 0.301,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": [
+          {
+            "token_id": 1,
+            "raw_likelihood": 0.3,
+            "raw_score": -1,
+            "success_rate": 0.595,
+            "eos_token_id": 9,
+            "is_start_of_sequence": false,
+            "is_end_of_sequence": false,
+            "children": [
+              {
+                "token_id": 3,
+                "raw_likelihood": 0.4,
+                "raw_score": -3,
+                "success_rate": 0.7,
+                "eos_token_id": 9,
+                "is_start_of_sequence": false,
+                "is_end_of_sequence": false,
+                "children": [
+                  {
+                    "token_id": 9,
+                    "raw_likelihood": 0.7,
+                    "raw_score": -9,
+                    "success_rate": 1,
+                    "eos_token_id": 9,
+                    "is_start_of_sequence": false,
+                    "is_end_of_sequence": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "token_id": 4,
+                "raw_likelihood": 0.45,
+                "raw_score": -4,
+                "success_rate": 0.7,
+                "eos_token_id": 9,
+                "is_start_of_sequence": false,
+                "is_end_of_sequence": false,
+                "children": [
+                  {
+                    "token_id": 9,
+                    "raw_likelihood": 0.7,
+                    "raw_score": -9,
+                    "success_rate": 1,
+                    "eos_token_id": 9,
+                    "is_start_of_sequence": false,
+                    "is_end_of_sequence": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "token_id": 2,
+            "raw_likelihood": 0.35,
+            "raw_score": -2,
+            "success_rate": 0.35,
+            "eos_token_id": 9,
+            "is_start_of_sequence": false,
+            "is_end_of_sequence": true,
+            "children": [
+              {
+                "token_id": 5,
+                "raw_likelihood": 0.5,
+                "raw_score": -5,
+                "success_rate": 0.7,
+                "eos_token_id": 9,
+                "is_start_of_sequence": false,
+                "is_end_of_sequence": false,
+                "children": [
+                  {
+                    "token_id": 9,
+                    "raw_likelihood": 0.7,
+                    "raw_score": -9,
+                    "success_rate": 1,
+                    "eos_token_id": 9,
+                    "is_start_of_sequence": false,
+                    "is_end_of_sequence": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "loaded": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 0.301,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": []
+      }
+    },
+    {
+      "fixture": "zero_token",
+      "paths": [
+        [
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          1,
+          9
+        ]
+      ],
+      "original_nodes": 6,
+      "loaded_nodes": 1,
+      "original_roundtrip_equal": false,
+      "repaired_nodes": 6,
+      "repaired_exact_roundtrip": true,
+      "saved": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 0.09625,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": [
+          {
+            "token_id": 0,
+            "raw_likelihood": 0.25,
+            "raw_score": 0,
+            "success_rate": 0.385,
+            "eos_token_id": 9,
+            "is_start_of_sequence": false,
+            "is_end_of_sequence": false,
+            "children": [
+              {
+                "token_id": 0,
+                "raw_likelihood": 0.25,
+                "raw_score": 0,
+                "success_rate": 0.7,
+                "eos_token_id": 9,
+                "is_start_of_sequence": false,
+                "is_end_of_sequence": false,
+                "children": [
+                  {
+                    "token_id": 9,
+                    "raw_likelihood": 0.7,
+                    "raw_score": -9,
+                    "success_rate": 1,
+                    "eos_token_id": 9,
+                    "is_start_of_sequence": false,
+                    "is_end_of_sequence": true,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "token_id": 1,
+                "raw_likelihood": 0.3,
+                "raw_score": -1,
+                "success_rate": 0.7,
+                "eos_token_id": 9,
+                "is_start_of_sequence": false,
+                "is_end_of_sequence": false,
+                "children": [
+                  {
+                    "token_id": 9,
+                    "raw_likelihood": 0.7,
+                    "raw_score": -9,
+                    "success_rate": 1,
+                    "eos_token_id": 9,
+                    "is_start_of_sequence": false,
+                    "is_end_of_sequence": true,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "loaded": {
+        "token_id": null,
+        "raw_likelihood": null,
+        "raw_score": null,
+        "success_rate": 0.09625,
+        "eos_token_id": 2,
+        "is_start_of_sequence": true,
+        "is_end_of_sequence": false,
+        "children": []
+      }
+    }
+  ]
+}
