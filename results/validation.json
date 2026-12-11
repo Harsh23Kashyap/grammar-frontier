@@ -1,0 +1,12 @@
+{
+  "state": "pass",
+  "runs": 3264,
+  "checkpoints_including_baselines": 24714,
+  "incomplete_registered_cap_runs": 1326,
+  "missing_primary_groups": [],
+  "runs_sha256": "544fefc058086fbdf23e16339e11f7dae1f265114c89f877962f0d524c166774",
+  "oracle": "Independent rational enumeration and bottom-up EFG; no engine import",
+  "query_order_replayed_through_each_last_saved_checkpoint": true,
+  "all_complete_full_expansions_equal_target": true,
+  "gap": "Unsaved tail after final checkpoint in capped runs is not independently replayed; cap metadata checked, checkpoint evidence only"
+}

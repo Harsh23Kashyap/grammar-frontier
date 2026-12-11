@@ -3,7 +3,7 @@ from pathlib import Path
 from engine import GRAMMARS,execute
 ROOT=Path(__file__).resolve().parents[1]
 out=ROOT/'results/runs-attempt2.jsonl'
-if out.exists():raise SystemExit('First output exists; refusing overwrite')
+if out.exists() or out.with_suffix(out.suffix+'.gz').exists() or (ROOT/'results/run-manifest-attempt2.json').exists():raise SystemExit('First output exists; refusing overwrite')
 started=time.time();count=0
 with out.open('x') as f:
     for grammar in GRAMMARS:

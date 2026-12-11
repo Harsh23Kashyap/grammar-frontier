@@ -1,3 +1,4 @@
+from evidence_io import execution_bytes
 """Independent public finite oracle. Does not import the exploration implementation."""
 import hashlib,json,math,random
 from collections import Counter
@@ -85,7 +86,7 @@ def verify_order(row,queries):
 
 def main():
     manifest=json.loads((ROOT/'results/run-manifest-attempt2.json').read_text())
-    body=(ROOT/'results/runs-attempt2.jsonl').read_bytes();assert hashlib.sha256(body).hexdigest()==manifest['sha256']
+    body=execution_bytes();assert hashlib.sha256(body).hexdigest()==manifest['sha256']
     count=0;checkpoints=0;seen=set();incomplete=0;primary=Counter()
     for line in body.splitlines():
         r=json.loads(line);key=(r['grammar'],r['model'],r['arm'],r['seed']);assert key not in seen;seen.add(key)

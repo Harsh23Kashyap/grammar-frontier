@@ -1,0 +1,8 @@
+{
+  "state": "pass",
+  "tasks": 96,
+  "all_four_primary_arm_means_reconstructed": true,
+  "primary_bootstrap_reconstructed": true,
+  "all_registered_primary_seeds_present": true,
+  "scope": "Aggregates of independently rational-validated saved checkpoints; no neural benchmark claim"
+}

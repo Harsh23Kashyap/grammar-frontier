@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/taylor-berg-kirkpatrick/study/run.py", line 13, in <module>
+    row=execute(grammar,model,arm,seed);f.write(json.dumps(row,separators=(',',':'))+'\n');count+=1
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/taylor-berg-kirkpatrick/study/engine.py", line 87, in execute
+    if arm=='sampled_path':state=explorer.next_sample_expansion(rng,state)
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/taylor-berg-kirkpatrick/study/engine.py", line 42, in next_sample_expansion
+    if self.visits>100000:raise RuntimeError('Registered visited-node safety cap')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Registered visited-node safety cap

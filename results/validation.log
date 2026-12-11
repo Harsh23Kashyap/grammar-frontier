@@ -1,0 +1,44 @@
+Validated 100
+Validated 200
+Validated 300
+Validated 400
+Validated 500
+Validated 600
+Validated 700
+Validated 800
+Validated 900
+Validated 1000
+Validated 1100
+Validated 1200
+Validated 1300
+Validated 1400
+Validated 1500
+Validated 1600
+Validated 1700
+Validated 1800
+Validated 1900
+Validated 2000
+Validated 2100
+Validated 2200
+Validated 2300
+Validated 2400
+Validated 2500
+Validated 2600
+Validated 2700
+Validated 2800
+Validated 2900
+Validated 3000
+Validated 3100
+Validated 3200
+{
+  "state": "pass",
+  "runs": 3264,
+  "checkpoints_including_baselines": 24714,
+  "incomplete_registered_cap_runs": 1326,
+  "missing_primary_groups": [],
+  "runs_sha256": "544fefc058086fbdf23e16339e11f7dae1f265114c89f877962f0d524c166774",
+  "oracle": "Independent rational enumeration and bottom-up EFG; no engine import",
+  "query_order_replayed_through_each_last_saved_checkpoint": true,
+  "all_complete_full_expansions_equal_target": true,
+  "gap": "Unsaved tail after final checkpoint in capped runs is not independently replayed; cap metadata checked, checkpoint evidence only"
+}

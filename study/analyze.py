@@ -1,3 +1,4 @@
+from evidence_io import execution_bytes
 """Frozen aggregate plan. Run only after the terminal manifest exists."""
 import hashlib,json,random,statistics
 from collections import defaultdict
@@ -5,7 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 out=ROOT/'results/analysis.json'
 if out.exists():raise SystemExit('Refusing to overwrite first analysis')
-m=json.loads((ROOT/'results/run-manifest-attempt2.json').read_text());raw=(ROOT/'results/runs-attempt2.jsonl').read_bytes();assert hashlib.sha256(raw).hexdigest()==m['sha256'] and m['runs']==3264
+m=json.loads((ROOT/'results/run-manifest-attempt2.json').read_text());raw=execution_bytes();assert hashlib.sha256(raw).hexdigest()==m['sha256'] and m['runs']==3264
 values=defaultdict(list);incomplete=0
 for line in raw.splitlines():
  r=json.loads(line);incomplete+=r['state']=='incomplete'
