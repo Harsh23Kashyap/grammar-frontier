@@ -81,10 +81,13 @@ def execute(grammar,model,arm,seed):
     explorer=Explorer(grammar,model);reference,mass=target(grammar,model)
     total=sum(len(p)<8 for p in explorer.feasible)
     budgets=sorted({min(b,total) for b in [1,8,16,32,64,128,total]})
-    rng=random.Random(seed);state='';checkpoints=[]
+    rng=random.Random(seed);state='';checkpoints=[];failure=None
     baseline=evaluate(explorer,reference)
     for count in range(1,total+1):
-        if arm=='sampled_path':state=explorer.next_sample_expansion(rng,state)
+        if arm=='sampled_path':
+            try:state=explorer.next_sample_expansion(rng,state)
+            except RuntimeError as error:
+                failure=str(error);break
         else:
             if arm=='mass_frontier':prefix=min(explorer.frontier,key=lambda p:(-explorer.path_mass[p],p))
             elif arm=='breadth_frontier':prefix=min(explorer.frontier,key=lambda p:(len(p),p))
@@ -93,4 +96,4 @@ def execute(grammar,model,arm,seed):
             explorer.expand(prefix)
         if count in budgets:
             checkpoints.append({'budget':count,'queries':list(explorer.known),'visited_nodes':explorer.visits,**evaluate(explorer,reference)})
-    return {'grammar':grammar,'model':model,'arm':arm,'seed':seed,'accepted_words':explorer.words,'target':reference,'target_mass':mass,'gcd':baseline,'checkpoints':checkpoints}
+    return {'state':'incomplete' if failure else 'complete','failure':failure,'visited_nodes':explorer.visits,'grammar':grammar,'model':model,'arm':arm,'seed':seed,'accepted_words':explorer.words,'target':reference,'target_mass':mass,'gcd':baseline,'checkpoints':checkpoints}
