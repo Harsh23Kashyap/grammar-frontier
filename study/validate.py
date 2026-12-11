@@ -29,7 +29,7 @@ def fixture(g,m):
         for bit,weight in zip('01',model_row(m,p)):walk(p+bit,prob*weight)
     walk('',F(1));mass=sum(probs.values());return ws,prefixes,[probs[w]/mass for w in ws],mass
 
-@lru_cache(None)
+@lru_cache(maxsize=128)
 def oracle(g,m,queries):
     ws,feasible,target,mass=fixture(g,m);known=set(queries)
     values={p:F(1) for p in feasible}
