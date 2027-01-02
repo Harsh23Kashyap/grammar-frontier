@@ -4,11 +4,24 @@ const names={empty:'Empty control',one_edge:'One edge',deep:'Deep path',branch:'
 let data,fixtureIndex=3,view='saved',local=null;
 const pretty=n=>n===null?'—':Number(n).toLocaleString(undefined,{maximumSignificantDigits:7});
 function draw(id,result){
- const svg=$(id),rows=result.rows.slice(0,48),depth=Math.max(1,...rows.map(r=>r.depth)),width=Math.max(320,svg.clientWidth||800,depth*90+120),height=Math.max(120,rows.length*37+55);
- svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.style.minWidth=Math.min(width,depth*90+120)+'px';svg.setAttribute('height',height);
- const pos=new Map(rows.map((r,i)=>[r.path.join('/'),{x:30+r.depth*(width-110)/depth,y:40+i*37}]));
+ const svg=$(id),rows=result.rows.slice(0,48);
+ const depth=Math.max(1,...rows.map(row=>row.depth));
+ const frame=svg.parentElement;
+ const padding=getComputedStyle(frame);
+ const available=frame.clientWidth-parseFloat(padding.paddingLeft)-parseFloat(padding.paddingRight);
+ const compact=matchMedia('(max-width: 760px)').matches;
+ const labelFor=row=>`${row.depth?row.token:'root'} · ${pretty(row.success_rate)}`;
+ const labelSpace=Math.max(80,...rows.map(row=>labelFor(row).length*9+20));
+ const indent=compact?Math.min(27,85/depth):90;
+ const left=compact?13:30;
+ const width=Math.max(200,available,left+depth*indent+labelSpace);
+ const height=Math.max(120,rows.length*37+55);
+ svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+ svg.style.width=width+'px';
+ svg.setAttribute('height',height);
+ const pos=new Map(rows.map((row,i)=>[row.path.join('/'),{x:left+row.depth*indent,y:40+i*37}]));
  let html=`<title id="${id}-title">Checkpoint tree: ${result.node_count} ${result.node_count===1?'node':'nodes'}. Diagram previews ${rows.length} nodes.</title>`;
- for(const row of rows){const p=pos.get(row.path.join('/'));if(row.depth){const parent=pos.get(row.path.slice(0,-1).join('/'));if(parent)html+=`<path d="M${parent.x},${parent.y} H${p.x-18} V${p.y} H${p.x}" fill="none" stroke="#8b9180"/>`;}html+=`<circle cx="${p.x}" cy="${p.y}" r="6" fill="${row.end?'#9b4626':'#284bb7'}"/><text x="${p.x+12}" y="${p.y+4}">${row.depth?row.token:'root'} · ${pretty(row.success_rate)}</text>`;}
+ for(const row of rows){const p=pos.get(row.path.join('/'));if(row.depth){const parent=pos.get(row.path.slice(0,-1).join('/'));if(parent)html+=`<path d="M${parent.x},${parent.y} H${(parent.x+p.x)/2} V${p.y} H${p.x}" fill="none" stroke="#8b9180"/>`;}html+=`<circle cx="${p.x}" cy="${p.y}" r="6" fill="${row.end?'#9b4626':'#284bb7'}"/><text x="${p.x+12}" y="${p.y+4}">${labelFor(row)}</text>`;}
  svg.innerHTML=html;
 }
 function selected(){const fixture=data.fixtures[fixtureIndex];return view==='loaded'?fixture.loaded:fixture.saved;}
